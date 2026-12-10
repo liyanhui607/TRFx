@@ -32,7 +32,7 @@ make clean
 make install    # copy trfx to /usr/local/bin
 ```
 
-All source files and the `Makefile` are in the repository root; run `make` in that directory. The default `-O2` build is the configuration used for every measurement in the manuscript.
+All source files and the `Makefile` are in the repository root; run `make` in that directory. The default `-O2` build (`CC = gcc`, `OPTFLAGS ?= -O2`) is the configuration used for every measurement in the manuscript, taken on Ubuntu 20.04.6 LTS with GCC 9.4.0, GNU Make 4.2.1 and CUDA 12.8.
 
 ---
 
