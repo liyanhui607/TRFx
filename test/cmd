@@ -1,0 +1,7 @@
+cd ..
+make clean; 
+make
+cd test
+../trfx  -a 2 -b 7 -g 7 -k 80 -i 10 -s 30 -p 500 -t 8 -d -m -n  input.fasta  >output.bed
+
+
