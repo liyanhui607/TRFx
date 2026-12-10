@@ -1,6 +1,6 @@
 # TRFx
 
-TRFx is a faster implementation of Tandem Repeats Finder (TRF 4.10.0). Given the same FASTA and the same parameter set, the two programs write byte-identical annotation files.
+TRFx is a faster implementation of [Tandem Repeats Finder (TRF 4.10.0)](https://github.com/Benson-Genomics-Lab/TRF). Given the same FASTA and the same parameter set, the two programs write byte-identical annotation files.
 
 The speed-up comes only from semantics-preserving rewrites of three hotspot functions, from parallelism across whole sequences, and from an optional GPU histogram kernel. No evaluation that TRF performs is removed, and none is reordered.
 
@@ -143,7 +143,7 @@ diff trfmod_output.bed trfx_output.bed
 
 (Replace the placeholders with the files written by the two programs on the same input; the TRFx names are shown above.)
 
-TRF 4.10.0 does not emit BED, so the BED stream is compared against TRF-mod, which retains TRF's algorithm unchanged and adds that output format; run with no arguments on the same input, TRFx and TRF-mod emit the same default BED output.
+[TRF 4.10.0](https://github.com/Benson-Genomics-Lab/TRF) does not emit BED, so the BED stream is compared against [TRF-mod](https://github.com/lh3/TRF-mod), which retains TRF's algorithm unchanged and adds that output format; run with no arguments on the same input, TRFx and TRF-mod emit the same default BED output.
 
 ---
 
