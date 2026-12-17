@@ -112,7 +112,31 @@ bseq1_t *bseq_read(bseq_file_t *fp, int64_t chunk_size, int *n_seq)
 			}
 		}
 		s = &seqs[n];
-		s->name = (unsigned char *) strdup((char *)ks->name.s);
+		if (ks->comment.l > 0)
+		{
+			size_t nl = (size_t)ks->name.l;
+			size_t cl = (size_t)ks->comment.l;
+			unsigned char *full = (unsigned char *)malloc(nl + cl + 2);
+			if (full == NULL)
+			{
+				fprintf(stderr, "Error: memory allocation failed in bseq_read\n");
+				exit(1);
+			}
+			memcpy(full, ks->name.s, nl);
+			full[nl] = ' ';
+			memcpy(full + nl + 1, ks->comment.s, cl);
+			full[nl + cl + 1] = '\0';
+			s->name = full;
+		}
+		else
+		{
+			s->name = (unsigned char *)strdup((char *)ks->name.s);
+			if (s->name == NULL)
+			{
+				fprintf(stderr, "Error: memory allocation failed in bseq_read\n");
+				exit(1);
+			}
+		}
 		s->seq = remove_spaces(ks->seq.s, &s->l_seq);
 		size += seqs[n++].l_seq;
 		if (size >= chunk_size)
