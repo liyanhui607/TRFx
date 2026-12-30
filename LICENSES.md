@@ -2,7 +2,7 @@
 
 TRFx is distributed under the **GNU Affero General Public License, version 3 or later** (`AGPL-3.0-or-later`). The complete license text is provided in [`COPYING`](COPYING).
 
-This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.0-or-later; Copyright (C) 1999-2020 Gary Benson) and from **klib** (the MIT License): `kseq.h`, `kthread.c`, `kthread.h`, and the klib-derived batch FASTA/FASTQ reader `bseq.c` / `bseq.h`. The C sources are distributed without inline comments; the copyright and license notices that originally appeared at the top of four upstream files are therefore reproduced **verbatim below** and distributed with the project, satisfying the attribution and text-inclusion requirements of AGPL-3.0 and the MIT License.
+This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.0-or-later; Copyright (C) 1999-2020 Gary Benson) and from **klib** (the MIT License): `kseq.h`, `kthread.c`, `kthread.h`, and a modified klib-derived batch FASTA/FASTQ reader `bseq.c` / `bseq.h`. The C sources are distributed without inline comments; the copyright and license notices that originally appeared at the top of four upstream files are therefore reproduced **verbatim below** and distributed with the project, satisfying the attribution and text-inclusion requirements of AGPL-3.0 and the MIT License.
 
 > This file and `COPYING` must be distributed together with the source code. Do not remove them from any distribution package.
 
@@ -19,7 +19,7 @@ This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.
 Notes:
 
 - The three AGPL notices carry the same terms. The notices in `tr30dat.c` and `trfrun.h` are byte-for-byte identical (including two blank lines); `tr30dat.h` contains the same notice in a compact layout (without those two blank lines). All three are reproduced verbatim below on a per-file basis.
-- The header comment of `kseq.h` is the **full text of the MIT License** (including its conditions and warranty disclaimer), not a summary. Section 4 below therefore satisfies the MIT requirement to include the copyright notice and the permission notice in all copies. `kthread.c` and `kthread.h` are also klib components under the same MIT License; upstream carries no per-file header notice, so the notice reproduced in Section 4 covers them as well. `bseq.c` and `bseq.h` are the klib-derived batch reader built on `kseq.h`.
+- The header comment of `kseq.h` is the **full text of the MIT License** (including its conditions and warranty disclaimer), not a summary. Section 4 below therefore satisfies the MIT requirement to include the copyright notice and the permission notice in all copies. `kthread.c` and `kthread.h` are also klib components under the same MIT License; upstream carries no per-file header notice, so the notice reproduced in Section 4 covers them as well. `bseq.c` and `bseq.h` are the klib-derived batch reader built on `kseq.h`, with project modifications.
 - The **full AGPL-3.0 license text** is provided in `COPYING` in this directory (taken from the SPDX official license text, `AGPL-3.0-or-later.txt`; it contains sections 0-17, END OF TERMS AND CONDITIONS, and the "How to Apply These Terms to Your New Programs" appendix). The same text is published by the FSF at the link below.
 
 ## Notice of Modifications
@@ -36,6 +36,10 @@ The TRF-derived source files have been modified as follows. All changes are **ou
 - **Robustness checks.** Corrected the reported sequence length in `remove_spaces()` and added return-value checks for CUDA runtime calls and for `malloc` / `calloc` / `realloc` in project files.
 - **Diagnostic output.** The startup banner, the per-sequence debug line and the internal debug-message function were consolidated: the message function is a no-op and stderr carries a fixed set of startup lines. stdout, generated files and exit codes are unchanged.
 - **Header organisation.** Added `map.h` for `map.c`, moved the three `init_*` declarations into `tr30dat.h`, and reduced `trfx.h` to a pure type-definition header. Function bodies, build configuration and program output are unchanged.
+
+### The klib-derived files
+
+The klib-derived files have also been modified. `kseq.h`, `kthread.c` and `kthread.h` were reduced to their implementation (comments and commented-out code removed), and `kthread.c` allocates its worker arrays on the stack and no longer keeps a single-thread fast path. In `bseq.c` and `bseq.h`, the batch reader built on `kseq.h` was modified to reconstruct the full FASTA header from the name and comment fields, to normalise sequence letters and to check allocation results. These changes make the header lines of the TRF-native `.dat`, `.mask` and `.ngs` files agree with TRF 4.10.0; they are not covered by the output-neutrality statement above, which concerns the TRF-derived files only. The MIT License does not require a prominent notice of modifications; this section records them voluntarily. The requirements of section 5 of AGPL-3.0 are addressed by the preceding paragraph.
 
 Output equivalence was verified by comparing the annotation files produced by successive builds across multiple inputs and option combinations.
 

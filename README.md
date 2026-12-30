@@ -215,13 +215,13 @@ Peak resident memory reached 83.3 GB at 16 threads and grows approximately linea
 Use a plain `make` (default `-O2`) and compile TRF 4.10.0 at the same optimisation level, on comparable hardware; all reported times are end-to-end wall clock. The two parameter sets and the default GPU offloading threshold of 4000 bp are listed above.
 
 **What licence applies, and can I redistribute the source?**
-AGPL-3.0-or-later. TRFx incorporates TRF code (Copyright © 1999–2020 Gary Benson) and klib code (MIT): `kseq.h`, `kthread.c` and `kthread.h`, together with the klib-derived batch FASTA/FASTQ reader `bseq.c` and `bseq.h`. `LICENSES.md` and `COPYING` carry the verbatim notices and must be distributed with the source.
+AGPL-3.0-or-later. TRFx incorporates TRF code (Copyright © 1999–2020 Gary Benson) and klib code (MIT): `kseq.h`, `kthread.c` and `kthread.h`, together with a modified klib-derived batch FASTA/FASTQ reader `bseq.c` and `bseq.h`. `LICENSES.md` and `COPYING` carry the verbatim notices and must be distributed with the source.
 
 ---
 
 ## License and attribution
 
-TRFx is distributed under the GNU Affero General Public License v3 or later (AGPL-3.0-or-later). It incorporates code from TRF (Copyright © 1999–2020 Gary Benson, AGPL-3.0-or-later) and from klib (MIT License, Copyright © 2008, 2009, 2011 Attractive Chaos): `kseq.h`, `kthread.c` and `kthread.h` are klib components, and `bseq.c` and `bseq.h` form the klib-derived batch FASTA/FASTQ layer built on `kseq.h`. The verbatim copyright and license notices, the full AGPL text and the notice of modifications are in `LICENSES.md` and `COPYING`; both must be distributed with the source.
+TRFx is distributed under the GNU Affero General Public License v3 or later (AGPL-3.0-or-later). It incorporates code from TRF (Copyright © 1999–2020 Gary Benson, AGPL-3.0-or-later) and from klib (MIT License, Copyright © 2008, 2009, 2011 Attractive Chaos): `kseq.h`, `kthread.c` and `kthread.h` are klib components, and `bseq.c` and `bseq.h` form the klib-derived batch FASTA/FASTQ layer built on `kseq.h`, with project modifications. The verbatim copyright and license notices, the full AGPL text and the notice of modifications are in `LICENSES.md` and `COPYING`; both must be distributed with the source.
 
 ---
 
