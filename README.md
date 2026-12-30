@@ -130,7 +130,7 @@ The two parameter sets used throughout are:
 2 7 7 80 10 30 2000 -l 12      (MP 2000)
 ```
 
-They differ only in MaxPeriod. MP 2000 is the upper limit TRF supports and is required when centromeric satellite repeats are present; MP 500 is the setting in common use in the literature and is also the default of [TRF-mod](https://github.com/lh3/TRF-mod).
+They differ only in MaxPeriod. MP 2000 is the upper limit TRF supports and is used to cover long-period satellite repeats; MP 500 is the setting in common use in the literature and is also the default of [TRF-mod](https://github.com/lh3/TRF-mod).
 
 To verify equivalence on any input:
 
