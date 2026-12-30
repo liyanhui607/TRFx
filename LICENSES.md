@@ -2,7 +2,7 @@
 
 TRFx is distributed under the **GNU Affero General Public License, version 3 or later** (`AGPL-3.0-or-later`). The complete license text is provided in [`COPYING`](COPYING).
 
-This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.0-or-later; Copyright (C) 1999-2020 Gary Benson) and from **klib / `kseq.h`** (the MIT License). The C sources are distributed without inline comments; the copyright and license notices that originally appeared at the top of four upstream files are therefore reproduced **verbatim below** and distributed with the project, satisfying the attribution and text-inclusion requirements of AGPL-3.0 and the MIT License.
+This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.0-or-later; Copyright (C) 1999-2020 Gary Benson) and from **klib** (the MIT License): `kseq.h`, `kthread.c`, `kthread.h`, and the klib-derived batch FASTA/FASTQ reader `bseq.c` / `bseq.h`. The C sources are distributed without inline comments; the copyright and license notices that originally appeared at the top of four upstream files are therefore reproduced **verbatim below** and distributed with the project, satisfying the attribution and text-inclusion requirements of AGPL-3.0 and the MIT License.
 
 > This file and `COPYING` must be distributed together with the source code. Do not remove them from any distribution package.
 
@@ -14,11 +14,12 @@ This project incorporates code from the **Tandem Repeats Finder (TRF)** (AGPL-3.
 | `tr30dat.h` | GNU Affero General Public License v3 **or later** | Copyright (C) 1999-2020 Gary Benson | 17 |
 | `trfrun.h` | GNU Affero General Public License v3 **or later** | Copyright (C) 1999-2020 Gary Benson | 19 |
 | `kseq.h` | The MIT License | `Copyright (c) 2008, 2009, 2011 Attractive Chaos <attractor@live.co.uk>` | 24 |
+| `kthread.c`, `kthread.h` | The MIT License (klib) | Attractive Chaos <attractor@live.co.uk> | no header notice in upstream |
 
 Notes:
 
 - The three AGPL notices carry the same terms. The notices in `tr30dat.c` and `trfrun.h` are byte-for-byte identical (including two blank lines); `tr30dat.h` contains the same notice in a compact layout (without those two blank lines). All three are reproduced verbatim below on a per-file basis.
-- The header comment of `kseq.h` is the **full text of the MIT License** (including its conditions and warranty disclaimer), not a summary. Section 4 below therefore satisfies the MIT requirement to include the copyright notice and the permission notice in all copies.
+- The header comment of `kseq.h` is the **full text of the MIT License** (including its conditions and warranty disclaimer), not a summary. Section 4 below therefore satisfies the MIT requirement to include the copyright notice and the permission notice in all copies. `kthread.c` and `kthread.h` are also klib components under the same MIT License; upstream carries no per-file header notice, so the notice reproduced in Section 4 covers them as well. `bseq.c` and `bseq.h` are the klib-derived batch reader built on `kseq.h`.
 - The **full AGPL-3.0 license text** is provided in `COPYING` in this directory (taken from the SPDX official license text, `AGPL-3.0-or-later.txt`; it contains sections 0-17, END OF TERMS AND CONDITIONS, and the "How to Apply These Terms to Your New Programs" appendix). The same text is published by the FSF at the link below.
 
 ## Notice of Modifications
@@ -147,4 +148,4 @@ License along with TRF.  If not, see <https://www.gnu.org/licenses/>.
 
 - GNU Affero General Public License v3: <https://www.gnu.org/licenses/agpl-3.0.txt>
 - SPDX license text data: <https://github.com/spdx/license-list-data/tree/main/text>
-- klib (upstream of `kseq.h`): <https://github.com/attractivechaos/klib>
+- klib (upstream of `kseq.h`, `kthread.c` and `kthread.h`): <https://github.com/attractivechaos/klib>

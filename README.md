@@ -2,7 +2,7 @@
 
 TRFx is a faster implementation of [Tandem Repeats Finder (TRF 4.10.0)](https://github.com/Benson-Genomics-Lab/TRF). Given the same FASTA and the same parameter set, the two programs write byte-identical annotation files.
 
-The speed-up comes only from semantics-preserving rewrites of three hotspot functions, from parallelism across whole sequences, and from an optional GPU histogram kernel. No evaluation that TRF performs is removed, and none is reordered.
+The speed-up comes only from semantics-preserving rewrites of three hotspot functions, from parallelism across whole sequences, and from an optional GPU histogram kernel. No evaluation of a candidate period is removed; only its cost and which worker performs it change.
 
 This matters because TRF is used as a component: downstream tools invoke it, parse its output format, or run a second TRF pass explicitly. Coordinates, period size, consensus, copy number, score and file layout are all part of that contract, so a byte-for-byte `diff` is the check we require.
 
@@ -177,7 +177,7 @@ The full six-assembly comparisons are given below. At MP 2000 several inputs sho
 | HG005, maternal | 13.72 | 3.04 | 4.51× | 0.73 | 0.75 | 4,093,002 |
 | HG005, paternal | 12.30 | 2.80 | 4.39× | 0.53 | 1.06 | 4,020,272 |
 
-Profiling attributes 94.02–96.66 % of runtime to `GetTopPeriods`, `narrowbandwrap` and `TRFClean`, addressed respectively by a dense occurrence table with an optional GPU histogram kernel, a semantics-preserving rewrite of the banded recurrence, and linear-time stable sorts in place of two quadratic ones.
+Profiling attributes 94.02–96.66 % of runtime to `GetTopPeriods`, `narrowbandwrap` and `TRFClean`, addressed respectively by a dense occurrence table with an optional GPU histogram kernel, a semantics-preserving rewrite of the banded recurrence, and stable array-based sorts in place of two quadratic ones.
 
 ### What the GPU kernel contributes
 
@@ -194,10 +194,10 @@ The function-name mapping referenced from §2.2 of the manuscript is in [IMPLEME
 ## Frequently asked questions
 
 **Do I need an NVIDIA GPU?**
-No. GPU support is detected at build time; without a driver or CUDA toolkit the build falls back to a CPU-only executable (TRFx-CPU) that emits exactly the same annotation files. With a GPU, the kernel's contribution depends on the input, MP setting and thread count (1.00×–2.24× across the six assemblies); it is not a fixed factor of the program.
+No. GPU support is detected at build time; without a driver or CUDA toolkit the build falls back to a CPU-only executable (TRFx-CPU) that emits exactly the same annotation files. With a GPU, the kernel's contribution depends on the input, MP setting and thread count (1.00×–2.24× at MP 500 and 1.03×–2.00× at MP 2000); it is not a fixed factor of the program.
 
 **Why require byte-identical output instead of a faster, approximate annotation?**
-TRF is used as a component: RepeatMasker, the UCSC Genome Browser, Ensembl, Straglr and Galaxy invoke it; TRAL, BioPerl and tandem-genotypes parse its output format; some pipelines run an explicit second TRF pass. Coordinates, period, consensus, copy number, score and file layout are all part of that contract, so a plain `diff` is the check we require. Every evaluation TRF performs is still performed, in the same order; the gain comes only from lowering the cost of each evaluation and from running whole sequences in parallel.
+TRF is used as a component: RepeatMasker, the UCSC Genome Browser, Ensembl, Straglr and Galaxy invoke it; TRAL, BioPerl and tandem-genotypes parse its output format; some pipelines run an explicit second TRF pass. Coordinates, period, consensus, copy number, score and file layout are all part of that contract, so a plain `diff` is the check we require. Every candidate TRF evaluates is still evaluated; the gain comes only from lowering the cost of each evaluation and from distributing whole sequences across workers.
 
 **Why is the BED output compared against TRF-mod rather than TRF 4.10.0?**
 TRF 4.10.0 does not emit BED. TRF-mod retains TRF's algorithm unchanged and adds a BED-like output format; run with no arguments on the same input, TRFx and TRF-mod emit the same default BED output. The TRF-native `.dat`, `.mask` and `.ngs` files are compared directly against TRF 4.10.0.
@@ -206,7 +206,7 @@ TRF 4.10.0 does not emit BED. TRF-mod retains TRF's algorithm unchanged and adds
 Sequences are never split, so parallelism is across whole sequences and the slowest one sets the wall clock. At MP 2000 the runtime on several inputs is concentrated on a single sequence — chromosome 15 of T2T-CHM13 v2.0 rises from 0.71 h to 33.22 h — so extra threads bring little return. Reducing `-t` also lowers memory use.
 
 **Which inputs are supported?**
-Any FASTA of whole sequences, chromosomes or contigs. The reported measurements use six complete human assemblies of roughly 3 Gbp each. Each sequence is processed as a unit with private state, and results are concatenated in input order.
+Any FASTA of whole sequences, chromosomes or contigs. The reported measurements use six assembly-level whole-genome inputs of roughly 3 Gbp each (the HG005 inputs retain 29 contigs of at least 10 Mb each and GRCh38 uses the no-alt analysis set). Each sequence is processed as a unit with private state, and results are concatenated in input order.
 
 **How much memory do I need?**
 Peak resident memory reached 83.3 GB at 16 threads and grows approximately linearly with thread count. On machines with less RAM, reduce `-t`.
@@ -215,13 +215,13 @@ Peak resident memory reached 83.3 GB at 16 threads and grows approximately linea
 Use a plain `make` (default `-O2`) and compile TRF 4.10.0 at the same optimisation level, on comparable hardware; all reported times are end-to-end wall clock. The two parameter sets and the default GPU offloading threshold of 4000 bp are listed above.
 
 **What licence applies, and can I redistribute the source?**
-AGPL-3.0-or-later. TRFx incorporates TRF code (Copyright © 1999–2020 Gary Benson) and `kseq.h` from klib (MIT). `LICENSES.md` and `COPYING` carry the verbatim notices and must be distributed with the source.
+AGPL-3.0-or-later. TRFx incorporates TRF code (Copyright © 1999–2020 Gary Benson) and klib code (MIT): `kseq.h`, `kthread.c` and `kthread.h`, together with the klib-derived batch FASTA/FASTQ reader `bseq.c` and `bseq.h`. `LICENSES.md` and `COPYING` carry the verbatim notices and must be distributed with the source.
 
 ---
 
 ## License and attribution
 
-TRFx is distributed under the GNU Affero General Public License v3 or later (AGPL-3.0-or-later). It incorporates code from TRF (Copyright © 1999–2020 Gary Benson, AGPL-3.0-or-later) and `kseq.h` from klib (MIT License, Copyright © 2008, 2009, 2011 Attractive Chaos). The verbatim copyright and license notices, the full AGPL text and the notice of modifications are in `LICENSES.md` and `COPYING`; both must be distributed with the source.
+TRFx is distributed under the GNU Affero General Public License v3 or later (AGPL-3.0-or-later). It incorporates code from TRF (Copyright © 1999–2020 Gary Benson, AGPL-3.0-or-later) and from klib (MIT License, Copyright © 2008, 2009, 2011 Attractive Chaos): `kseq.h`, `kthread.c` and `kthread.h` are klib components, and `bseq.c` and `bseq.h` form the klib-derived batch FASTA/FASTQ layer built on `kseq.h`. The verbatim copyright and license notices, the full AGPL text and the notice of modifications are in `LICENSES.md` and `COPYING`; both must be distributed with the source.
 
 ---
 
